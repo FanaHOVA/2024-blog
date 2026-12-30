@@ -13,7 +13,7 @@ npm run preview   # serves ./dist locally
 
 ## Writing a post
 
-Add a `.md` or `.mdx` file to `src/content/posts/`. The filename becomes the URL slug (`src/content/posts/my-post.md` → `/posts/my-post`).
+Add a `.md` or `.mdx` file to `src/content/posts/`. The filename becomes the URL slug (`src/content/posts/my-post.md` → `/posts/my-post/`).
 
 Frontmatter:
 
@@ -34,4 +34,21 @@ For posts that embed math, use `$$ ... $$` for block equations and `$...$` for i
 
 ## Deployment
 
-Pushes to `main` auto-deploy to Vercel (Astro is auto-detected, output goes to `dist/`). No `vercel.json` needed.
+Cloudflare Workers Builds connects `main` to the `personal-blog` Worker. Use
+Node 24 and UTC to keep the post dates and RSS feed consistent. The build command
+is `npm run build` and the deploy command is `npx wrangler deploy`. Wrangler
+publishes `dist/` as static assets. There is no server code or Astro adapter.
+
+To test Cloudflare redirects, cache headers and error responses locally, run
+
+```bash
+TZ=UTC npm run build -- --force
+npx wrangler@4 dev
+```
+
+Keep `dist/404.html` in the build for unknown paths. Only fingerprinted files
+under `/_astro/` get immutable caching.
+
+Manage custom domains and the HTTP 308 redirect from `alessiofanelli.com` to
+`www.alessiofanelli.com` in the dashboard. Preserve the path and query string.
+Keep the Vercel deployment available for rollback during DNS migration.

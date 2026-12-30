@@ -93,9 +93,9 @@ Target: Performance ≥95 on every route. The current baseline is 100 / 100 / 10
 
 ## Deployment
 
-Vercel auto-detects Astro. Build command `npm run build`, output directory `dist/`. No `vercel.json` needed. Main branch → production, PR branches → preview URLs.
+Cloudflare Workers Builds deploys `main` to `personal-blog` with `npm run build` and `npx wrangler deploy` on Node 24 in UTC. Wrangler serves `dist/` as static assets. Run `npx wrangler@4 dev` after building to verify routing. Keep the top-level `404.html` and cache only fingerprinted assets as immutable.
 
-Speed Insights RUM is what the site uses for real-user perf monitoring. Check the Vercel dashboard after deploying significant changes — RES on `/` should stay ≥90.
+Preserve the root-to-www redirect and keep the existing Vercel project for rollback during the migration. Check the live site with Lighthouse after significant changes. Vercel Speed Insights does not cover traffic served by Cloudflare.
 
 ## History
 

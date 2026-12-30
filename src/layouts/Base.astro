@@ -25,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString()
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="follow, index" />
+    <meta name="robots" content={Astro.response.status === 404 ? 'noindex' : 'follow, index'} />
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
@@ -64,8 +64,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString()
         <a class="home" href="/">Alessio Fanelli</a>
         <nav class="site">
           <a href="/">Blog</a>
-          <a href="/about">About</a>
-          <a href="/inspiration">Inspiration</a>
+          <a href="/about/">About</a>
+          <a href="/inspiration/">Inspiration</a>
           <ThemeToggle />
         </nav>
       </header>
