@@ -34,9 +34,7 @@ Imagine you’re in 1999, building a model to source your deal flow. You train i
 
 If we reference back to the [Venture Capital Investment Triangle](https://medium.com/@645ventures/circle-of-competence-and-the-venture-capital-investment-triangle-663d65265c83), an article that we published in 2018, we can identify the bottom left quadrant as the one where machine learning works best: existing and known markets with incremental product improvements.
 
-![Image for post](https://miro.medium.com/max/60/0*FJL1UAVpko5irgbp?q=20)
-
-![Image for post](https://miro.medium.com/max/1502/0*FJL1UAVpko5irgbp)
+![Image for post](/images/venture-capital-investment-triangle.png)
 
 Letting a black box model screen your top of funnel could create blind spots by deprioritizing companies with new business model approaches, markets that are unproven, or products that appear unlikely to be adopted.
 

@@ -25,12 +25,22 @@ description: Optional one-line description (used for meta + RSS)
 ---
 ```
 
-For posts that embed math, use `$$ ... $$` for block equations and `$...$` for inline — `remark-math` + `rehype-katex` handle the rest.
+Use MDX for posts with equations. Add `import 'katex/dist/katex.min.css'` after
+the frontmatter so only that page loads math styles and fonts. Use `$$ ... $$`
+for block equations and `$...$` for inline math. Escape currency as `\$`
+when multiple prices appear in one paragraph.
 
 ## Images
 
-- **Post images** go in `public/images/` and are referenced with `![](/images/foo.jpg)`. Served as-is.
+- **Post images** go in `public/images/` and are referenced with `![](/images/foo.jpg)`. The original URLs stay available. For JPEG, PNG and WebP files directly in
+  this folder, `src/remark-images.mjs` passes the source to Astro to generate
+  responsive WebP files with intrinsic dimensions. Only the first image in
+  the opening two blocks is prioritized.
 - **Inspiration gallery images** go in `src/assets/inspiration/` and are imported into `src/pages/inspiration.astro`, where Astro generates responsive WebP variants automatically.
+
+Both paths produce fingerprinted files served by Cloudflare Workers static
+assets. The build does the resizing, so a cold image request only needs to
+fetch a file. Keep the `sizes` values aligned with the CSS layout.
 
 ## Deployment
 

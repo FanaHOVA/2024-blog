@@ -27,8 +27,13 @@ const items = [
   { id: 'rd', src: rd, alt: 'RD portrait', shape: 'square', tone: '#b94f39', x: 36, y: 62, w: 22, rot: 3 }
 ]
 
-const galleryWidths = [320, 480, 640, 900, 1200]
-const gallerySizes = '(max-width: 760px) calc(100vw - 2.5rem), 32vw'
+const galleryWidths = [320, 448, 576, 624, 680, 840, 1080, 1440]
+// Match the mobile stack, tablet grid and desktop positioning below.
+function gallerySizes(index: number, width: number) {
+  const wide = (index + 1) % 3 === 0
+  const mobile = wide ? 'calc(94vw - 2.35rem)' : 'calc(88vw - 2.2rem)'
+  return `(max-width: 760px) ${mobile}, (max-width: 980px) ${wide ? 75 : 62.5}vw, ${width}vw`
+}
 ---
 
 <Base title="Inspiration" description="A living collection of things that have gotten under my skin.">
@@ -44,7 +49,9 @@ const gallerySizes = '(max-width: 760px) calc(100vw - 2.5rem), 32vw'
               src={item.src}
               alt={item.alt}
               widths={galleryWidths}
-              sizes={gallerySizes}
+              sizes={gallerySizes(index, item.w)}
+              quality={62}
+              fetchpriority={index < 2 ? 'high' : 'low'}
               loading={index < 2 ? 'eager' : 'lazy'}
               decoding="async"
             />
@@ -556,6 +563,11 @@ const gallerySizes = '(max-width: 760px) calc(100vw - 2.5rem), 32vw'
 
     .scatter::after {
       inset: 0;
+    }
+
+    .scatter-card {
+      animation: none;
+      will-change: auto;
     }
 
     .scatter-card,

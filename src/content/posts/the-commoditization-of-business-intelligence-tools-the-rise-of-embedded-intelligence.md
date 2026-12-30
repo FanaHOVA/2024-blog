@@ -15,15 +15,15 @@ It wasn’t until 1966 that IBM created the Information Management System (IMS),
 
 Even with those advancements in database technology, business intelligence as we know it today didn’t really take off until data warehouses became more popular. Data warehouses allow organizations to move data from a wide array of databases to a single source of truth that can be used to run analyses. (1)
 
-The late 1980s were the beginning of the business intelligence market as we know it today, pioneered by [Cognos](https://www.referenceforbusiness.com/history2/1/Cognos-Inc.html), a Canadian company which focused on business intelligence software for local networks. After going public in 1986, the company grew its revenues to $100M of revenue in 1989 and went on to reach almost $1 billion by 2007, at which point it was [acquired by IBM for $5 billion](https://www.cnet.com/news/ibm-to-acquire-cognos-for-5-billion/). Due to their local network approach, Cognos’ products weren’t well-suited to be a category leader in an Internet-first world, and eventually fell behind the first generation of Internet-first business intelligence tools.
+The late 1980s were the beginning of the business intelligence market as we know it today, pioneered by [Cognos](https://www.referenceforbusiness.com/history2/1/Cognos-Inc.html), a Canadian company which focused on business intelligence software for local networks. After going public in 1986, the company grew its revenues to \$100M of revenue in 1989 and went on to reach almost \$1 billion by 2007, at which point it was [acquired by IBM for \$5 billion](https://www.cnet.com/news/ibm-to-acquire-cognos-for-5-billion/). Due to their local network approach, Cognos’ products weren’t well-suited to be a category leader in an Internet-first world, and eventually fell behind the first generation of Internet-first business intelligence tools.
 
 
 ## Internet-First Business Intelligence
 
-Between the end of the 1990s and the mid 2000s, new companies providing business intelligence software were founded, including success stories like Alteryx (Founded in 1997, $7.4B public company today), Qlik ($3B acquisition by Thoma Bravo), OutlookSoft ($200-400M acquisition by SAP) and Tableau ($15.7B acquisition by Salesforce). Their products were usually served through a desktop application tied to an internal server. Due to their complex nature, these software products required organizations to have full time staff to manage their installations, for example database administrators (an at-risk species nowadays!). Despite the resource requirements, these software platforms were a big improvement over previous solutions, as they allowed analysts to leverage data that might have been stored across different offices. Users could instead use a mix of application-specific interfaces and SQL to run their analyses. This greatly lowered the barrier of entry to use these tools, by allowing non-technical users to run their own analyses. You can see a screenshot of Tableau 1.0 below to get an idea of what that early experience was like. 
+Between the end of the 1990s and the mid 2000s, new companies providing business intelligence software were founded, including success stories like Alteryx (Founded in 1997, \$7.4B public company today), Qlik (\$3B acquisition by Thoma Bravo), OutlookSoft (\$200-400M acquisition by SAP) and Tableau (\$15.7B acquisition by Salesforce). Their products were usually served through a desktop application tied to an internal server. Due to their complex nature, these software products required organizations to have full time staff to manage their installations, for example database administrators (an at-risk species nowadays!). Despite the resource requirements, these software platforms were a big improvement over previous solutions, as they allowed analysts to leverage data that might have been stored across different offices. Users could instead use a mix of application-specific interfaces and SQL to run their analyses. This greatly lowered the barrier of entry to use these tools, by allowing non-technical users to run their own analyses. You can see a screenshot of Tableau 1.0 below to get an idea of what that early experience was like.
 
 
-![sf](//images.ctfassets.net/clfay1lxzjey/5rxBfjBq8DY9FNJXYrCgsZ/157cc46021aad653dbef984d7925fb52/tableau.jpg)
+![sf](/images/tableau.jpeg)
 
 
 Just like Cognos before them, Tableau and other companies of that era have been impacted by a new technological wave: cloud computing. This has created fundamental change in how data is created and consumed, moving away from on-premise databases to an online, distributed architecture.
@@ -45,13 +45,13 @@ This brings us to the present day. At this point in the business intelligence ma
 
 One important trend we have observed is the rise of embedded intelligence within software products. Take Stripe for example; their core offering is a payment API, which is what the developer is exposed to. On the other hand, Stripe’s web application is basically a business intelligence dashboard. Having a unified way of all of your revenue streams, data around your customers retention, growth of users, etc is crucial to running a business. 
 
-![Stripe Home](//images.ctfassets.net/clfay1lxzjey/6POpmpRA1OOKTk4DzTxbDd/8ea5091803508a714b61c79ee850f8cb/1_Overview_A_Home.png)
+![Stripe Home](/images/stripe-home.png)
 
 
 Salesforce is another good example; a CRM tool is great for managing your customers, but what’s even more important is the data underlying the CRM: for example, the average close rate of your sales team, your company’s average contract value, or your pipeline for the quarter. Salesforce allows you to see this with their “Dashboard” and “Reports” feature.
 
 
-![sf](//images.ctfassets.net/clfay1lxzjey/2ztY5IE0jOKbiSwlgmuZ8N/00dc7c04598a58946514ed57fef4448f/sf.jpg)
+![sf](/images/salesforce.jpeg)
 
 
 If you think about all the products that you use on a daily basis as a knowledge worker, you will notice that charts and graphs are a core part of a lot of them. This is due to the fact that the insights gathered from the data your usage generates are just as important as the product itself. Offering analytics and reporting with software products is becoming table stakes. 
@@ -65,20 +65,20 @@ An alternative to having these experiences built by your engineers is using tool
 
 When thinking about embedded intelligence, there’s two axes that we categorize these tools on: on one axis, there’s products focused on the developer experience, contrasted by data science-focused ones. On the other axis, the spectrum goes from single player to multiplayer. The way we think about it is the following: how quickly does this product’s usefulness increase compared to the scale of deployment? For products like Chart.js, no matter how many users within your organization use it, it has the same amount of usefulness. On the other hand, a platform like Cube keeps increasing in value as it spreads across the organization, allowing more and more developers to leverage connections that are being created. Observable is just to the right of the axis because while their collaboration features are very useful, the core experience remains similar.
 
-![Embedded Intelligence 645 Ventures](//images.ctfassets.net/clfay1lxzjey/k2NnpyEc3HNSX9MxoERdI/d78b414250307e6be0d75e1953074832/BI_copy.jpg)
+![Embedded Intelligence 645 Ventures](/images/embedded-intelligence.jpeg)
 
 
 ## Our Investment In Cube
 
 As part of our [Engineering Value Chain Revolution](https://645ventures.com/engineering-value-chain-revolution) investment theme, we are always looking for founders who create better tooling for engineering teams to build products. Earlier this year, I found an open source project called Cube.js, an analytics platform that aimed to abstract away the issues that I mentioned earlier from developers. Their goal is to create a layer between your analytics and your data store that takes care of query pre-aggregation, caching, API boilerplates, etc, allowing developers to focus on the user experience rather than the data piping.
 
-![cubec](//images.ctfassets.net/clfay1lxzjey/1p01Kp2DwGOtCRDCIw6PGs/b69330022c05b364e39a1e6bd9f1d1fd/cubec.jpg)
+![cubec](/images/cubec.jpeg)
 
 We believe a product like Cube can be widely adopted by developers working at startups as well as large enterprises. In Stripe’s [“Developer Coefficient”](https://stripe.com/files/reports/the-developer-coefficient.pdf) report, executives listed four major pain points that developers can address: __“Bringing products to market faster”__ and __“Internal reporting / visibility”__ were two of them. The adoption of Cube can help companies cut down on development time by abstracting complexity away, and then use that same infrastructure to also spin up internal reporting. We believe developer productivity will be a big focus in the next decade (and why we are so excited about also being investors in [DeepSource](http://deepsource.io)) and it will generate multiple billion dollar companies. 
 
 While the core product is developer focused, Cube also has a “Playground” where non-technical users can experiment with creating queries and building dashboards without the need for engineering support by leveraging [Templates](https://cube.dev/templates/). We believe that in the long run, Cube has the potential to displace existing BI tools by using their developer experience as a wedge, a product offering incumbents can’t compete with. This further increases the opportunity for Cube to build an iconic company. 
 
-![cube2](//images.ctfassets.net/clfay1lxzjey/3UTeJNbkfFg6ZJWUqsYZSj/387725ae2f39b339e9c0166418541e75/cube2.jpg)
+![cube2](/images/cube2.jpeg)
 
 
 Cube.js was born within Statsbot, a business intelligence platform that had signed up customers like Giphy, HQ Trivia, and Housing Anywhere, and had 40,000 users on it. Artyom and Pavel, two of the founders, decided to spin out Cube.js as its own business and focus on building a developer-first experience instead. This is when [cube.dev](http://cube.dev) got created. Their open source project quickly grew to almost 10,000 stars, attracting thousands of users in their community groups.

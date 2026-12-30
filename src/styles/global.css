@@ -1,17 +1,20 @@
-@font-face {
-  font-family: 'Inter var';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(/fonts/Inter-roman.latin.var.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Inter var';
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(/fonts/Inter-italic.latin.var.woff2) format('woff2');
-  font-named-instance: 'Italic';
+/* Let narrow screens paint with native fonts without fetching Inter. */
+@media (min-width: 761px) {
+  @font-face {
+    font-family: 'Inter var';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: optional;
+    src: url(/fonts/Inter-roman.latin.var.woff2) format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter var';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: optional;
+    src: url(/fonts/Inter-italic.latin.var.woff2) format('woff2');
+    font-named-instance: 'Italic';
+  }
 }
 
 :root {
@@ -49,15 +52,15 @@ body {
   -webkit-font-smoothing: subpixel-antialiased;
   font-feature-settings: 'case' 1, 'cpsp' 1, 'dlig' 1, 'cv01' 1, 'cv02',
     'cv03' 1, 'cv04' 1;
-  font-variation-settings: 'wght' 450;
+  font-weight: 450;
   font-variant: common-ligatures contextual;
   letter-spacing: -0.02em;
   line-height: 1.65;
 }
 
-b, strong, h3, h4, h5, h6 { font-variation-settings: 'wght' 650; }
-h1 { font-variation-settings: 'wght' 850; }
-h2 { font-variation-settings: 'wght' 750; }
+b, strong, h3, h4, h5, h6 { font-weight: 650; }
+h1 { font-weight: 850; }
+h2 { font-weight: 750; }
 
 @media screen and (min-resolution: 1.5dppx) {
   body {
@@ -84,7 +87,7 @@ header.site {
 header.site a.home {
   color: var(--text);
   text-decoration: none;
-  font-variation-settings: 'wght' 700;
+  font-weight: 700;
 }
 
 nav.site a {
@@ -147,6 +150,7 @@ nav.site a:hover { color: var(--text); }
   color: var(--muted);
 }
 .prose img, .prose video { max-width: 100%; height: auto; border-radius: 6px; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .prose table { border-collapse: collapse; width: 100%; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
