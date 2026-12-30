@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import kobeMj from '../assets/inspiration/kobe-mj.jpeg'
 import asr3 from '../assets/inspiration/asr3.jpeg'
@@ -27,6 +27,12 @@ const items = [
   { id: 'rd', src: rd, alt: 'RD portrait', shape: 'square', tone: '#b94f39', x: 36, y: 62, w: 22, rot: 3 }
 ]
 
+// The phone stack puts most cards within the browser's lazy-load margin.
+// Send small previews there. The zoom view still uses the full img srcset.
+const previews = await Promise.all(items.map(({ src }) =>
+  getImage({ src, width: 384, format: 'webp', quality: 54 })
+))
+
 const galleryWidths = [320, 448, 576, 624, 680, 840, 1080, 1440]
 // Match the mobile stack, tablet grid and desktop positioning below.
 function gallerySizes(index: number, width: number) {
@@ -45,16 +51,19 @@ function gallerySizes(index: number, width: number) {
           style={`--tone: ${item.tone}; --x: ${item.x}%; --y: ${item.y}%; --w: ${item.w}%; --rot: ${item.rot}deg; --z: ${index + 1}; --delay: ${index * 54}ms;`}
         >
           <a class="scatter-image" href={item.src.src} aria-label={item.alt}>
-            <Image
-              src={item.src}
-              alt={item.alt}
-              widths={galleryWidths}
-              sizes={gallerySizes(index, item.w)}
-              quality={62}
-              fetchpriority={index < 2 ? 'high' : 'low'}
-              loading={index < 2 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
+            <picture>
+              <source media="(max-width: 480px)" srcset={previews[index].src} type="image/webp" />
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={galleryWidths}
+                sizes={gallerySizes(index, item.w)}
+                quality={62}
+                fetchpriority={index < 2 ? 'high' : 'low'}
+                loading={index < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </picture>
           </a>
         </article>
       ))}
