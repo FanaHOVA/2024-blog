@@ -12,7 +12,7 @@ In the early 2000s, more automation came into the testing space. The creation of
 
 Jenkins is now one of the most popular open source projects ever, with more than 1.2 million nodes, and an iconic product in the Continuous Integration (“CI”) space, which has been growing quickly in the last decade. Cloudbees, the company commercializing Jenkins where Kohsuke served as CTO, was founded in 2010 and is now over \$100M ARR. CircleCI, another player in the CI space, was started in 2011 and was just valued at \$1.7B in their June 2021 fundraise. It’s clear that CI is becoming mainstream and gaining adoption in more and more engineering teams. We believe that this trend will only continue as more organizations start to rely on software, as we described in our [Engineering Value Chain Revolution](https://645ventures.com/engineering-value-chain-revolution) investment theme.
 
-![image](https://super-static-assets.s3.amazonaws.com/673266ec-288a-4ac9-b926-e414026b82f1/images/5e3a132c-d53d-413e-8601-95b3ece84634.png?w=1500)
+![Jenkins nodes grew from zero in 2007 to 1.2 million in June 2021](/images/jenkins-node-growth.png)
 
 > Jenkins nodes growth from 0 in 2007 to 1.2 millions in June 2021
 
@@ -38,7 +38,7 @@ One of the big advantages of testing is the institutionalization of knowledge ar
 
 Over the last few months we’ve had a chance to spend time with both Kohsuke Kawaguchi and Harpreet Singh, who worked with Kohsuke as VP Product Management and Design at Cloudbees. They recently started a new company called [Launchable](https://www.launchableinc.com/), which is creating a “testing intelligence platform”.
 
-![image](https://super-static-assets.s3.amazonaws.com/673266ec-288a-4ac9-b926-e414026b82f1/images/56626b66-eb56-4994-a32a-94b492168c30.png?w=1500)
+![Launchable combines code changes and test data to select which tests to run](/images/launchable-testing.png)
 
 Today, CI platforms are all-or-nothing; they either run all tests, or they run none. They don’t have a way to pick which ones will be most predictive based on the changes made to the code. The smarter way to do testing would be to look at your changes, identify what potential areas of risk are, and then thoroughly test the at-risk parts in order to avoid delivering flawed software to your customers.
 

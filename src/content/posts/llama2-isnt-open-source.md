@@ -8,7 +8,7 @@ Almost a decade ago I started an open source company, and I’ve since been invo
 
 When LLaMA2 came out, many of the folks I respect in the community were upset about misusing the term “open source” when referring to the model. 
 
-![Yann](/images/yann.png)
+![Yann LeCun announces Llama 2 as open source and highlights commercial use](/images/yann.png)
 
 While it’s mostly open, there are caveats such as you can’t use the model commercially if you had more than 700M MAUs as of the release date, and you also cannot use the model output to train another large language model. These types of restrictions don’t play well with the open source ethos. But while I agree that LLaMA2 cannot be called open source in the traditional meaning of the word, I also think that it doesn’t matter. The term “open source” needs to evolve (once again) in the world of AI models.
 
@@ -26,7 +26,7 @@ With the rise of open models like Dolly, MPT, LLaMA, etc., we are seeing a simil
 
 For a model to be truly open source and retrainable from scratch, the creators would need to share all their training code, pre-training dataset, fine-tuning preferences, RLHF examples, etc. The problem is the cost of these training runs: even if someone were to release everything, it’s cost-prohibitive to train models from scratch for most developers and companies, so having access to the final weights is preferred anyway. 
 
-![Open Models](/images/open-models.png)
+![Comparison of open source and AI model licenses, from restricted use to free software and open models](/images/open-models.png)
 
 In the LLMs space, the term "open source" is used interchangeably to define a wide range of openness levels:
 

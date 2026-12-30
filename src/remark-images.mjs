@@ -16,18 +16,20 @@ export default function remarkImages() {
 
         if (/^\/images\/[\w.-]+\.(jpe?g|webp|png)$/i.test(node.url)) {
           const source = resolve('public', node.url.slice(1))
-          if (existsSync(source)) {
-            node.url = relative(dirname(file.path), source)
-            const hero = nearTop && !hasHero
-            hasHero ||= hero
-            Object.assign(props, {
-              widths: [360, 480, 680, 816, 1024, 1360],
-              sizes: '(max-width: 720px) calc(100vw - 2.5rem), 680px',
-              quality: 72,
-              loading: hero ? 'eager' : 'lazy',
-              fetchpriority: hero ? 'high' : 'low',
-            })
+          if (!existsSync(source)) {
+            file.fail(`Missing post image: ${node.url}`, node)
           }
+
+          node.url = relative(dirname(file.path), source)
+          const hero = nearTop && !hasHero
+          hasHero ||= hero
+          Object.assign(props, {
+            widths: [360, 480, 680, 816, 1024, 1360],
+            sizes: '(max-width: 720px) calc(100vw - 2.5rem), 680px',
+            quality: 72,
+            loading: hero ? 'eager' : 'lazy',
+            fetchpriority: hero ? 'high' : 'low',
+          })
         }
       }
       node.children?.forEach(child => visit(child, nearTop))

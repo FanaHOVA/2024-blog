@@ -42,7 +42,7 @@ As cloud computing became more popular in the 2000s, there was a major shift in 
 
 This shift caused GPL to lose in popularity, as it'd require companies to open source their core products if they were to use their own open source work. Companies started moving to an Apache or MIT license. Nowadays, those two licenses account for more than 50% of all licenses. This also allowed the rise of startups that can help companies manage open source compliance, such as [FOSSA](http://fossa.com) and [Snyk](http://snyk.io). 
 
-![WhiteSource breakdown of licenses](/images/screen-shot-2021-02-05-at-5.52.24-pm.png)
+![WhiteSource’s top ten open source licenses in 2020, led by Apache 2.0 at 28% and MIT at 26%](/images/screen-shot-2021-02-05-at-5.52.24-pm.png)
 
 *Credit to WhiteSource for the visualization*
 

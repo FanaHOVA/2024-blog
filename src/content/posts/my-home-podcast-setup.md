@@ -26,4 +26,4 @@ For video:
 
 I haven't really invested in this outside of just having a Zoom setup, so if you're planning to do a lot of YouTube your mileage will likely vary!
 
-![Setup Photo](/images/Setup.jpg)
+![Home podcast desk with a microphone, monitor, lights and split keyboard](/images/Setup.jpg)

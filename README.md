@@ -5,11 +5,18 @@ Personal blog at [alessiofanelli.com](https://alessiofanelli.com), built with [A
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev       # http://localhost:4321
 npm run build     # writes to ./dist
 npm run preview   # serves ./dist locally
 ```
+
+Use Node 24 as configured in `.node-version`. After dependency changes, run
+`npm audit --omit=dev` and verify the production build. Astro 7 uses
+`@astrojs/markdown-remark` here to run the image and math plugins. The KaTeX
+override keeps the stylesheet and both math plugins on the same patched
+version. The SVGO overrides select patched CSS parsing dependencies until
+SVGO supports them directly.
 
 ## Writing a post
 
@@ -35,7 +42,7 @@ when multiple prices appear in one paragraph.
 - **Post images** go in `public/images/` and are referenced with `![](/images/foo.jpg)`. The original URLs stay available. For JPEG, PNG and WebP files directly in
   this folder, `src/remark-images.mjs` passes the source to Astro to generate
   responsive WebP files with intrinsic dimensions. Only the first image in
-  the opening two blocks is prioritized.
+  the opening two blocks is prioritized. Missing files fail the build.
 - **Inspiration gallery images** go in `src/assets/inspiration/` and are imported into `src/pages/inspiration.astro`, where Astro generates responsive WebP variants automatically.
 
 Both paths produce fingerprinted files served by Cloudflare Workers static
